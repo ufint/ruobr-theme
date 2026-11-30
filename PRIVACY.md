@@ -2,17 +2,18 @@
 
 **Ruobr Theme** — расширение для браузера, которое меняет оформление сайта `cabinet.ruobr.ru`.
 
-Дата вступления в силу: 30 ноября 2026 г.
+Дата вступления в силу: 1 декабря 2026 г.
 
 ## Русский
 
 Расширение **не собирает, не передаёт и не продаёт** никакие данные.
 
-- Нет сетевых запросов: расширение не отправляет данные на серверы автора или третьих лиц.
+- Пока расширение установлено, оно не делает сетевых запросов и не отправляет данные на серверы автора или третьих лиц.
 - Нет аналитики, трекеров и рекламы.
 - Настройки (фон, затемнение, размытие, цвет и размер текста) хранятся только локально в браузере через `storage.local`.
 - Выбранное фоновое изображение сохраняется локально в виде data URL и не покидает устройство.
 - Доступ к страницам `https://*.ruobr.ru/*` нужен только для применения оформления на страницах дневника.
+- При удалении браузер открывает короткую форму обратной связи на Google Forms. Расширение не отправляет туда данные автоматически: форма заполняется добровольно, её ответы обрабатываются Google и приходят автору. Форма не требует входа и не собирает email автоматически.
 - Удаление расширения удаляет все сохранённые настройки.
 
 Вопросы: [GitHub Issues](https://github.com/ufint/ruobr-theme/issues).
@@ -21,11 +22,12 @@
 
 This extension **does not collect, transmit, or sell** any data.
 
-- No network requests: nothing is sent to the author's or any third-party servers.
+- While installed, the extension makes no network requests and sends nothing to the author's or any third-party servers.
 - No analytics, trackers, or advertising.
 - Settings (background, dim, blur, text color and size) are stored locally only, via `storage.local`.
 - A chosen background image is kept locally as a data URL and never leaves the device.
 - Access to `https://*.ruobr.ru/*` is used solely to apply the theme on diary pages.
+- On uninstall, the browser opens a short Google Forms feedback page. The extension does not submit anything automatically: the form is voluntary, its responses are processed by Google, and the author receives them. The form does not require sign-in and does not collect email addresses automatically.
 - Uninstalling the extension removes all stored settings.
 
 Contact: [GitHub Issues](https://github.com/ufint/ruobr-theme/issues).
