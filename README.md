@@ -5,8 +5,6 @@ Unofficial dark theme and background photo for the [cabinet.ruobr.ru](https://ca
 
 ![Ruobr Theme](icon-128.png)
 
-## Русский
-
 ### Возможности
 
 - Своё фоновое фото или картинка, режимы «заполнить» и «вписать».
@@ -44,39 +42,5 @@ cd chromium && zip -r ../ruobr-theme-chromium.zip .
 Расширение не собирает и не передаёт данные, не делает сетевых запросов. Настройки и фоновое изображение хранятся только локально. При удалении браузер открывает короткую форму обратной связи на Google Forms; её заполнение добровольно. Подробнее: [PRIVACY.md](PRIVACY.md).
 
 ### Лицензия
-
-[MIT](LICENSE) © 2026 ufint.
-
-## English
-
-### Features
-
-- Custom background image with "cover" and "contain" fitting.
-- Background dimming and blur, plus blur behind text blocks.
-- Adjustable opacity, text color, and text outline.
-- Larger font size and line spacing.
-- Color picker with HEX input and a settings reset.
-- Settings open from the toolbar popup and are stored locally.
-- Uninstalling opens a short anonymous feedback form.
-
-This extension is not affiliated with Ruobr and is not an official Ruobr product.
-
-### Installation
-
-**Firefox** — from [Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/ruobr-theme/) once reviewed, or manually from the `ruobr-theme-11.2-firefox.zip` release asset (`about:addons` → gear → "Install Add-on From File"). Unsigned builds in Firefox Developer Edition require `xpinstall.signatures.required = false` in `about:config`.
-
-**Chrome / Edge / other Chromium browsers** — unpack `ruobr-theme-11.2-chromium.zip`, open `chrome://extensions` (or `edge://extensions`), enable Developer mode, click "Load unpacked", and select the folder containing `manifest.json`. Chrome Web Store and Edge Add-ons listings are in preparation.
-
-After installing, open `cabinet.ruobr.ru` and click the toolbar icon to customize the theme.
-
-### Build
-
-No build step: the manifest, JavaScript, and HTML are plain readable files with no minification or bundlers. The root manifest targets Firefox; `chromium/` targets Chromium. A store package is simply the contents of the matching folder (see the commands above).
-
-### Privacy
-
-The extension collects and transmits no data and makes no network requests. Settings and the background image stay in local storage. On uninstall, the browser opens a short Google Forms feedback page; filling it in is optional. See [PRIVACY.md](PRIVACY.md).
-
-### License
 
 [MIT](LICENSE) © 2026 ufint.
