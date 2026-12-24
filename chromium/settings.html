@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body{max-width:340px;margin:24px auto;font:15px system-ui,sans-serif;padding:10px}
+  label{display:block;margin:8px 0}
+  input[type=range]{width:100%}
+  button{margin-top:6px}
+</style>
+<b>Ruobr Theme v11 — настройки</b>
+<label><input type="checkbox" id="bg"> Фоновое фото</label>
+<label>Выбрать фото <input type="file" id="file" accept="image/*"></label>
+<label>Подгонка фото <select id="fit"><option value="cover">Заполнить экран</option><option value="contain">Показать целиком</option></select></label>
+<label>Прозрачность блоков <input type="range" id="alpha" min="0" max="1" step="0.05"></label>
+<label>Размытие под блоками <input type="range" id="blurUnder" min="0" max="20" step="1"></label>
+<label>Затемнение фото <input type="range" id="dim" min="0" max="0.8" step="0.05"></label>
+<label><input type="checkbox" id="text"> Единый светлый цвет текста (с фото)</label>
+<div>Цвет текста
+  <canvas id="wheel" width="150" height="150" style="display:block;margin:6px auto;border-radius:50%;cursor:crosshair;touch-action:none"></canvas>
+  <label style="margin:4px 0">Яркость <input type="range" id="val" min="0.1" max="1" step="0.01"></label>
+  <label style="margin:4px 0">Серый → белый <input type="range" id="gray" min="85" max="255" step="1" style="background:linear-gradient(to right,#555,#fff);height:10px;border-radius:5px"></label>
+  <input id="hex" size="8" maxlength="7" style="font-family:monospace"> <span id="sw" style="display:inline-block;width:28px;height:16px;border:1px solid #888;vertical-align:middle"></span>
+</div>
+<label>Размытие самого фото <input type="range" id="blurBg" min="0" max="20" step="1"></label>
+<label>Контур текста <input type="range" id="stroke" min="0" max="3" step="0.25"></label>
+<label><input type="checkbox" id="font"> Мягкий шрифт</label>
+<label>Размер текста <input type="range" id="scale" min="1" max="1.4" step="0.05"></label>
+<button id="clear">Убрать фото</button>
+<script src="settings.js"></script>

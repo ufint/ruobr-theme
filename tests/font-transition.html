@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Ruobr Theme — проверка масштаба</title>
+<style>
+  body { margin: 3rem auto; max-width: 46rem; font: 16px system-ui }
+  p { font-size: 20px; line-height: 30px }
+  #animated, #animated span { transition: all 100ms linear }
+  textarea { width: 100%; font: 15px/1.6 monospace }
+</style>
+<script>
+  // Локальный заменитель storage. Сам content.js подключается без изменений.
+  window.browser = { storage: {
+    local: { get: async () => ({ scale: 1.15, font: false }) },
+    onChanged: { addListener() {} }
+  } };
+</script>
+<script src="../content.js"></script>
+<body>
+  <h2>Проверка масштаба 115%</h2>
+  <p id="animated">Вопрос <span><span><span id="nested" style="font-size:1.25em">с CSS-переходом</span></span></span></p>
+  <p id="control">Контроль без перехода</p>
+  <div>Тик таймера <span id="tick">0</span></div>
+  <textarea readonly rows="9" aria-label="Замеры"></textarea>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const out = document.querySelector('textarea');
+      const read = id => {
+        const cs = getComputedStyle(document.getElementById(id));
+        return [parseFloat(cs.fontSize), parseFloat(cs.lineHeight)];
+      };
+      let ok = true;
+      out.value = 'Тик    С переходом     Без перехода    Вложенный текст (px)\n';
+      for (let i = 0; i <= 5; i++) {
+        // Один childList на тик. Запись в .value сама не меняет дерево.
+        if (i) document.getElementById('tick').textContent = i;
+        await new Promise(resolve => setTimeout(resolve, 750));
+        const values = [read('animated'), read('control')];
+        ok &&= values.every(([fs, lh]) => Math.abs(fs - 23) < .02 && Math.abs(lh - 34.5) < .02);
+        const [nested] = read('nested');
+        ok &&= Math.abs(nested - 28.75) < .02;
+        out.value += i + '      ' + values.map(pair =>
+          pair.map(x => x.toFixed(2)).join(' / ')).join('   ') + '   ' + nested.toFixed(2) + '\n';
+      }
+      out.value += ok ? 'PASS' : 'FAIL';
+      document.title = out.value.trim().split('\n').pop() + ' — Ruobr Theme';
+    });
+  </script>
+</body>
+</html>

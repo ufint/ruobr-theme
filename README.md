@@ -21,9 +21,9 @@ Unofficial dark theme and background photo for the [cabinet.ruobr.ru](https://ca
 
 ### Установка
 
-**Firefox** — из [Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/ruobr-theme/) после одобрения модерацией, либо вручную из ZIP-архива `ruobr-theme-11.1-firefox.zip` в разделе Releases (`about:addons` → шестерёнка → «Установить дополнение из файла»). Для неподписанной сборки в Firefox Developer Edition нужно `xpinstall.signatures.required = false` в `about:config`.
+**Firefox** — из [Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/ruobr-theme/) после одобрения модерацией, либо вручную из ZIP-архива `ruobr-theme-11.2-firefox.zip` в разделе Releases (`about:addons` → шестерёнка → «Установить дополнение из файла»). Для неподписанной сборки в Firefox Developer Edition нужно `xpinstall.signatures.required = false` в `about:config`.
 
-**Chrome / Edge / другие Chromium-браузеры** — распакуй `ruobr-theme-11.1-chromium.zip`, открой `chrome://extensions` (или `edge://extensions`), включи «Режим разработчика» и нажми «Загрузить распакованное», выбрав папку с `manifest.json`. Публикация в Chrome Web Store и Edge Add-ons готовится.
+**Chrome / Edge / другие Chromium-браузеры** — распакуй `ruobr-theme-11.2-chromium.zip`, открой `chrome://extensions` (или `edge://extensions`), включи «Режим разработчика» и нажми «Загрузить распакованное», выбрав папку с `manifest.json`. Публикация в Chrome Web Store и Edge Add-ons готовится.
 
 После установки открой `cabinet.ruobr.ru` и нажми на иконку расширения, чтобы настроить тему.
 
@@ -63,9 +63,9 @@ This extension is not affiliated with Ruobr and is not an official Ruobr product
 
 ### Installation
 
-**Firefox** — from [Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/ruobr-theme/) once reviewed, or manually from the `ruobr-theme-11.1-firefox.zip` release asset (`about:addons` → gear → "Install Add-on From File"). Unsigned builds in Firefox Developer Edition require `xpinstall.signatures.required = false` in `about:config`.
+**Firefox** — from [Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/ruobr-theme/) once reviewed, or manually from the `ruobr-theme-11.2-firefox.zip` release asset (`about:addons` → gear → "Install Add-on From File"). Unsigned builds in Firefox Developer Edition require `xpinstall.signatures.required = false` in `about:config`.
 
-**Chrome / Edge / other Chromium browsers** — unpack `ruobr-theme-11.1-chromium.zip`, open `chrome://extensions` (or `edge://extensions`), enable Developer mode, click "Load unpacked", and select the folder containing `manifest.json`. Chrome Web Store and Edge Add-ons listings are in preparation.
+**Chrome / Edge / other Chromium browsers** — unpack `ruobr-theme-11.2-chromium.zip`, open `chrome://extensions` (or `edge://extensions`), enable Developer mode, click "Load unpacked", and select the folder containing `manifest.json`. Chrome Web Store and Edge Add-ons listings are in preparation.
 
 After installing, open `cabinet.ruobr.ru` and click the toolbar icon to customize the theme.
 
