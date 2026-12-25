@@ -26,6 +26,7 @@
     let c = '';
     if (S.font) c += 'body *:not(i):not(svg):not([class*="icon"]):not([class*="fa-"]):not(.fa){font-family:"Segoe UI",system-ui,Arial,sans-serif!important;text-rendering:optimizeLegibility}';
     if (photo()) {
+      c += '#gbox_mark-tbl,#mark-tbl{--rb-grid:#141922;--rb-ink:#fff;--rb-hover:#303948;--rb-line:#49515e}';
       if (testPage()) c += '.c-top{background-image:none!important}';
       c += '[data-rbnav]{background:transparent!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)!important;color:white!important}';
       c += '[data-rbnav]:is(:hover,:focus-visible){background-color:rgba(255,255,255,.14)!important}';
@@ -142,7 +143,7 @@
     for (const e of list) {
       const cs = getComputedStyle(e);
       const op = { e };
-      if (photo()) {
+      if (photo() && !e.closest("#gbox_mark-tbl, #mark-tbl, #mark-tbl_frozen")) {
         const col = parse(cs.backgroundColor);
         const lum = col ? 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2] : 128;
         const control = /^(BUTTON|INPUT|SELECT|TEXTAREA|OPTION)$/.test(e.tagName);

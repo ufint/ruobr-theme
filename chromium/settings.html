@@ -6,9 +6,11 @@
   input[type=range]{width:100%}
   button{margin-top:6px}
 </style>
-<b>Ruobr Theme 11.3.6 — настройки</b>
+<b>Ruobr Theme 11.3.8 — настройки</b>
 <label><input type="checkbox" id="forecast" disabled> Прогноз оценок</label>
-<small>Нажми оценку для расчёта. При заменах над таблицей появляется пометка. Shift + клик открывает урок. Замены хранятся на этом устройстве.</small>
+<small>Нажми ячейку по датам или список «Подряд». Замены в этих режимах хранятся отдельно. При заменах над таблицей появляется пометка. Shift + клик открывает урок. Замены хранятся на этом устройстве.</small>
+<div><button id="resetForecast" type="button">Сбросить все замены</button>
+<small id="resetStatus" role="status"></small></div>
 <hr>
 <label><input type="checkbox" id="bg"> Фоновое фото</label>
 <label>Выбрать фото <input type="file" id="file" accept="image/*"></label>

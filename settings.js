@@ -98,3 +98,13 @@ $('forecast').onchange=e=>api.storage.local.set({rbForecastEnabled:e.target.chec
 api.storage.onChanged.addListener((ch,area)=>{
   if(area==='local' && ch.rbForecastEnabled)$('forecast').checked=ch.rbForecastEnabled.newValue ?? true;
 });
+
+$('resetForecast').onclick=async()=>{
+  if(!confirm('Сбросить локальные оценки и посещаемость за все периоды?'))return;
+  try {
+    await api.storage.local.remove('rbForecast');
+    $('resetStatus').textContent='Все замены сброшены.';
+  } catch {
+    $('resetStatus').textContent='Не удалось сбросить замены.';
+  }
+};

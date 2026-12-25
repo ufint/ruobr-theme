@@ -20,12 +20,41 @@
     const notice=document.createElement('div');
     notice.id='rb-forecast-notice';
     notice.style.cssText='display:block;margin:6px 0;font:600 13px system-ui';
-    notice.textContent='Локальный прогноз оценок';
+    notice.textContent='Локальный прогноз оценок и посещаемости';
     const panel = el('section','');
     panel.hidden=true;
     const body = el('div','',panel);
     // Leave the cell background, colour and original DOM intact, including hover styles.
     el('style', `
+      #gbox_mark-tbl, #gbox_mark-tbl :is(.ui-jqgrid-view,.ui-jqgrid-bdiv,.ui-jqgrid-titlebar,.ui-jqgrid-hdiv,.ui-jqgrid-htable th) {
+        background:var(--rb-grid,#fff)!important;color:var(--rb-ink,#20242a)!important;text-shadow:none!important;
+      }
+      #gbox_mark-tbl :is(th,td) {border-color:var(--rb-line,#aaa)!important;vertical-align:middle!important}
+      #gbox_mark-tbl :is(th,td,.ui-jqgrid-titlebar) * {color:inherit!important;text-shadow:none!important}
+      #gbox_mark-tbl .ui-jqgrid-htable th > div {display:flex;align-items:center;justify-content:center;min-height:1.55em}
+      #gbox_mark-tbl .ui-jqgrid-htable th {padding-block:2px!important}
+      #gbox_mark-tbl:has(#mark-tbl) .frozen-div {display:none!important}
+      #gbox_mark-tbl:has(#mark-tbl[data-dated]) :is(th[id="mark-tbl_subject"],th[id="mark-tbl_avg_mark"]) {
+        position:sticky!important;left:0;z-index:3
+      }
+      #gbox_mark-tbl:has(#mark-tbl[data-dated]) th[id="mark-tbl_avg_mark"] {left:var(--rb-subject-width)}
+      #mark-tbl td[data-rb-list]::after {
+        display:block!important;text-align:left!important;padding-inline:2px;overflow:hidden;text-overflow:ellipsis;
+        align-content:center;
+      }
+      /* Keep pinned cells in their own rows instead of overlaying a second table. */
+      #gbox_mark-tbl:has(#mark-tbl) .frozen-bdiv {display:none!important}
+      #mark-tbl tr.jqgrow, #mark-tbl tr.jqgrow > td {
+        background:var(--rb-grid,#fff)!important;color:var(--rb-ink,#20242a)!important;text-shadow:none!important;
+      }
+      #mark-tbl tr.jqgrow > td {white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+      #mark-tbl tr.jqgrow:is(:hover,.ui-state-hover,.ui-state-highlight,[aria-selected=true]) > td {
+        background:var(--rb-hover,#e9e9e9)!important
+      }
+      #mark-tbl[data-dated] tr.jqgrow > td:is([aria-describedby="mark-tbl_subject"],[aria-describedby="mark-tbl_avg_mark"]) {
+        position:sticky!important;left:0;z-index:2
+      }
+      #mark-tbl[data-dated] tr.jqgrow > td[aria-describedby="mark-tbl_avg_mark"] {left:var(--rb-subject-width)}
       td[data-rb-sim] {position:relative!important;overflow:hidden!important;text-indent:-9999px!important;white-space:nowrap!important}
       td[data-rb-sim] > * {visibility:hidden!important}
       td[data-rb-sim]::after {
@@ -59,17 +88,32 @@
         /year|period|год|полугоди|четверт|триместр|20\d\d/i.test(s.name+' '+s.id+' '+s.textContent));
       return JSON.stringify([location.pathname, ...filters.map(s=>s.value || s.selectedOptions[0]?.textContent)]);
     }
+    let observed;
+    const measure=()=>{
+      if(observed)(observed.closest('#gbox_mark-tbl') || observed.closest('table'))?.style.setProperty('--rb-subject-width',observed.getBoundingClientRect().width+'px');
+    };
+    const resize=new ResizeObserver(measure);
     function draw() {
       if (!ready) return;
       document.querySelectorAll('[data-rb-sim],[data-rb-pick]').forEach(e=>{
-        e.removeAttribute('data-rb-sim'); e.removeAttribute('data-rb-pick');
+        e.removeAttribute('data-rb-sim'); e.removeAttribute('data-rb-pick'); e.removeAttribute('data-rb-list');
       });
       rows.clear();
+      const scroll=panel.hidden ? 0 : panel.scrollTop;
       body.replaceChildren();
       panel.hidden=true;
-      if (!on) {notice.remove();return;}
+
       const period=scope();
       const table=document.querySelector('table#mark-tbl') || document.querySelector(col('avg_mark'))?.closest('table');
+      const dated=!!table?.querySelector('td[aria-describedby^="mark-tbl_0"],td[aria-describedby^="mark-tbl_1"]');
+      table?.toggleAttribute('data-dated',dated);
+      const first=table?.querySelector('tr.jqgrow '+col('subject'));
+      if(first!==observed){
+        resize.disconnect();
+        observed=first;
+        if(first){measure();resize.observe(first)}
+      }
+      if (!on) {notice.remove();return;}
       const averages=[...document.querySelectorAll(col('avg_mark'))];
 
       for (const tr of table?.rows || []) {
@@ -78,33 +122,34 @@
         const subject=label(subj);
         const group=JSON.stringify([period, tr.id, subject]);
         const row={subject,group,items:[],tr};
-        let total=0, original=0, n=0, changed=false;
+        let total=0, original=0, n=0, originalN=0, changed=false;
         for(const td of tr.cells) {
           const d=date.exec(td.getAttribute('aria-describedby'));
-          if(!d) continue;
-          const raw=(td.title || td.querySelector('.pointer')?.textContent || td.textContent).trim();
-          if(!/^[1-5](?:[\s,;]+[1-5])*$/.test(raw)) continue;
-          const marks=raw.match(/[1-5]/g).map(Number);
-          const id=JSON.stringify([group,d[0],marks]);
+          if(dated && !d) continue;
+          if(!dated && (td.cellIndex<=subj.cellIndex || td.cellIndex>=avg.cellIndex))continue;
+          const raw=td.title.trim() || td.textContent.trim();
+          const tokens=raw ? raw.toUpperCase().split(/[\s,;]+/) : [];
+          if(!tokens.every(t=>/^(?:[1-5]|Н|УП|Б|ОП)$/.test(t)))continue;
+          const marks=tokens.length ? tokens.map(t=>Number(t)||t) : [''];
+          const id=JSON.stringify([group,d ? d[0] : 'list',marks]);
           const values=marks.map((v,i)=>edits[id]?.[i] ?? v);
-          const item={td,id,marks,values,day:d[2]+'.'+d[1],row};
-          rows.set(td,item);
+          rows.set(td,{td,id,marks,values,day:d ? d[2]+'.'+d[1] : 'Подряд',row,list:!d});
           td.dataset.rbPick='1';
-
-          for(let i=0;i<marks.length;i++){
-            original+=marks[i]; total+=values[i]; n++;
-          }
+          if(!d)td.dataset.rbList='1';
+          marks.forEach((v,i)=>{
+            if(typeof v==='number'){original+=v;originalN++}
+            if(typeof values[i]==='number'){total+=values[i];n++}
+          });
           if(values.some((v,i)=>v!==marks[i])){
-            td.dataset.rbSim=values.join(',');
-            changed=true;
+            td.dataset.rbSim=values.filter(Boolean).join(d ? ',' : ', ');
+            if(values.some((v,i)=>v!==marks[i] && (typeof v==='number'||typeof marks[i]==='number')))changed=true;
           }
         }
-        if(!n) continue;
         row.n=n;
-        row.base=fmt(original/n);
-        row.next=fmt(total/n);
-        row.actual=label(avg);
-        row.diff=fmt(Number(row.actual.replace(',','.')))!==row.base;
+        row.base=originalN ? fmt(original/originalN) : '—';
+        row.next=n ? fmt(total/n) : '—';
+        row.actual=label(avg)||'—';
+        row.diff=originalN && fmt(Number(row.actual.replace(',','.')))!==row.base;
         if(changed){
 
           for(const cell of averages){
@@ -126,13 +171,13 @@
         el('p','Локальный прогноз',body);
         const {row,day,marks,values,id}=item;
         el('strong',row.subject+' · '+day,body);
-        el('p','Дневник '+row.actual+' · прогноз '+row.next+' ('+row.n+' оц.)',body);
+        if(row.n)el('p','Дневник '+row.actual+' · прогноз '+row.next+' ('+row.n+' оц.)',body);
         if(row.diff)el('p','Без замен по найденным оценкам выходит '+row.base+'. Возможны веса или неполные данные.',body);
         marks.forEach((v,i)=>{
           const line=el('div','',body);
-          el('span',v+' → ',line);
-          for(const x of [1,2,3,4,5]){
-            const b=button(x,()=>{
+          el('span',(item.list ? (i+1)+'. ' : '')+(v || 'Пусто')+' → ',line);
+          for(const x of (typeof v==='number' ? [1,2,3,4,5] : [1,2,3,4,5,'Н','УП','Б','ОП',''])){
+            const b=button(x || "Убрать",()=>{
               const copy=values.slice(); copy[i]=x;
               if(copy.every((a,j)=>a===marks[j]))delete edits[id];
               else edits[id]=copy;
@@ -141,7 +186,7 @@
             b.setAttribute('aria-pressed',String(values[i]===x));
           }
         });
-        button('Вернуть за день',()=>{delete edits[id];save()});
+        button(item.list ? 'Вернуть список' : 'Вернуть за день',()=>{delete edits[id];save()});
         button('Сбросить предмет',()=>{
           for(const k of Object.keys(edits))if(JSON.parse(k)[0]===row.group)delete edits[k];
           save();
@@ -150,6 +195,7 @@
       if(item && Object.keys(edits).length)button('Сбросить все прогнозы',()=>{
         if(confirm('Удалить все локальные замены за все периоды?')){edits={};selected=null;save()}
       });
+      panel.scrollTop=scroll;
       if(failure)el('p','Не удалось сохранить прогноз на устройстве.',body);
     }
     function save(){
@@ -170,7 +216,7 @@
     };
     new MutationObserver(list=>{
       if(list.some(m=>m.type==='childList'))mount();
-      if(on && list.some(m=>(m.target.parentElement?.closest('.ui-jqgrid, #mark-tbl, select') || m.target.closest?.('.ui-jqgrid, #mark-tbl, select')) || [...m.addedNodes].some(n=>n.matches?.('#mark-tbl,select') || n.querySelector?.('#mark-tbl,select'))))refresh();
+      if(list.some(m=>(m.target.parentElement?.closest('.ui-jqgrid, #mark-tbl, select') || m.target.closest?.('.ui-jqgrid, #mark-tbl, select')) || [...m.addedNodes].some(n=>n.matches?.('#mark-tbl,select') || n.querySelector?.('#mark-tbl,select'))))refresh();
     }).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title']});
     document.addEventListener('change',refresh);
     window.addEventListener('pageshow',refresh);
