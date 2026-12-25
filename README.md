@@ -7,6 +7,9 @@ Unofficial dark theme and background photo for the [cabinet.ruobr.ru](https://ca
 
 ### Возможности
 
+- Локальный прогноз среднего балла на странице «Все отметки». Включите «Прогноз оценок» в настройках и нажмите на оценку. Shift + клик открывает сведения об уроке. Изменения сохраняются только в этом браузере. Чтобы увидеть оригинал, выключите прогноз.
+- Среднее рассчитывается по доступным числовым оценкам без весов работ и может отличаться от расчёта дневника.
+
 - Своё фоновое фото или картинка, режимы «заполнить» и «вписать».
 - Затемнение и размытие фона, размытие подложек под текстом.
 - Настройка прозрачности, цвета и обводки текста.
@@ -19,9 +22,9 @@ Unofficial dark theme and background photo for the [cabinet.ruobr.ru](https://ca
 
 ### Установка
 
-**Firefox** — из [Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/ruobr-theme/) после одобрения модерацией, либо вручную из ZIP-архива `ruobr-theme-11.2-firefox.zip` в разделе Releases (`about:addons` → шестерёнка → «Установить дополнение из файла»). Для неподписанной сборки в Firefox Developer Edition нужно `xpinstall.signatures.required = false` в `about:config`.
+**Firefox** — из [Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/ruobr-theme/) после одобрения модерацией, либо вручную из ZIP-архива `ruobr-theme-11.3.6-firefox.zip` в разделе Releases (`about:addons` → шестерёнка → «Установить дополнение из файла»). Для неподписанной сборки в Firefox Developer Edition нужно `xpinstall.signatures.required = false` в `about:config`.
 
-**Chrome / Edge / другие Chromium-браузеры** — распакуй `ruobr-theme-11.2-chromium.zip`, открой `chrome://extensions` (или `edge://extensions`), включи «Режим разработчика» и нажми «Загрузить распакованное», выбрав папку с `manifest.json`. Публикация в Chrome Web Store и Edge Add-ons готовится.
+**Chrome / Edge / другие Chromium-браузеры** — распакуй `ruobr-theme-11.3.6-chromium.zip`, открой `chrome://extensions` (или `edge://extensions`), включи «Режим разработчика» и нажми «Загрузить распакованное», выбрав папку с `manifest.json`. Публикация в Chrome Web Store и Edge Add-ons готовится.
 
 После установки открой `cabinet.ruobr.ru` и нажми на иконку расширения, чтобы настроить тему.
 
@@ -31,7 +34,7 @@ Unofficial dark theme and background photo for the [cabinet.ruobr.ru](https://ca
 
 ```sh
 # Firefox / AMO
-zip -r ruobr-theme.zip manifest.json background.js content.js popup.html popup.js settings.html settings.js icon-*.png
+zip -r ruobr-theme.zip manifest.json background.js content.js forecast.js popup.html popup.js settings.html settings.js icon-*.png
 
 # Chromium / Chrome Web Store / Edge Add-ons
 cd chromium && zip -r ../ruobr-theme-chromium.zip .

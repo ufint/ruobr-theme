@@ -198,6 +198,7 @@
 
   api.storage.local.get(null).then(v => { S = { ...S, ...v }; css(); if (photo()) { dim(); document.documentElement.append(bgEl); } });
   api.storage.onChanged.addListener(ch => {
+    if (Object.keys(ch).every(k => k === 'rbForecast' || k === 'rbForecastEnabled')) return;
     let full = false;
     for (const k in ch) { S[k] = ch[k].newValue; if (!['alpha', 'dim', 'color', 'blurUnder', 'blurBg', 'stroke'].includes(k)) full = true; }
     if (full) { clearTimeout(tr); tr = setTimeout(render, 150); }

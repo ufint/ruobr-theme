@@ -89,3 +89,12 @@ api.storage.local.get({ color: '#f0f3f7' }).then(v => setHex(v.color));
 
 for (const id of ['blurUnder', 'blurBg', 'stroke'])
   $(id).oninput = e => api.storage.local.set({ [id]: +e.target.value });
+
+api.storage.local.get({rbForecastEnabled:true}).then(data=>{
+  $('forecast').checked=data.rbForecastEnabled;
+  $('forecast').disabled=false;
+});
+$('forecast').onchange=e=>api.storage.local.set({rbForecastEnabled:e.target.checked});
+api.storage.onChanged.addListener((ch,area)=>{
+  if(area==='local' && ch.rbForecastEnabled)$('forecast').checked=ch.rbForecastEnabled.newValue ?? true;
+});

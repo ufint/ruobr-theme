@@ -8,11 +8,12 @@
 
 Расширение **не собирает, не передаёт и не продаёт** никакие данные.
 
+- Для прогноза расширение читает отображаемые отметки. Предмет, период, дата, идентификатор строки, исходные и выбранные оценки изменённых ячеек хранятся в storage.local. Сбросить прогнозы можно в редакторе оценки.
 - Пока расширение установлено, оно не делает сетевых запросов и не отправляет данные на серверы автора или третьих лиц.
 - Нет аналитики, трекеров и рекламы.
 - Настройки (фон, затемнение, размытие, цвет и размер текста) хранятся только локально в браузере через `storage.local`.
 - Выбранное фоновое изображение сохраняется локально в виде data URL и не покидает устройство.
-- Доступ к страницам `https://*.ruobr.ru/*` нужен только для применения оформления на страницах дневника.
+- Доступ к страницам `https://*.ruobr.ru/*` нужен для оформления дневника и локального прогноза оценок.
 - При удалении браузер открывает короткую форму обратной связи на Google Forms. Расширение не отправляет туда данные автоматически: форма заполняется добровольно, её ответы обрабатываются Google и приходят автору. Форма не требует входа и не собирает email автоматически.
 - Удаление расширения удаляет все сохранённые настройки.
 
@@ -22,11 +23,12 @@
 
 This extension **does not collect, transmit, or sell** any data.
 
+- The forecast reads displayed grades. Subject, period, date, row ID, original grades and replacements for edited cells are saved in storage.local. Use the grade editor to reset forecasts.
 - While installed, the extension makes no network requests and sends nothing to the author's or any third-party servers.
 - No analytics, trackers, or advertising.
 - Settings (background, dim, blur, text color and size) are stored locally only, via `storage.local`.
 - A chosen background image is kept locally as a data URL and never leaves the device.
-- Access to `https://*.ruobr.ru/*` is used solely to apply the theme on diary pages.
+- Access to `https://*.ruobr.ru/*` is used for styling and local grade forecasts.
 - On uninstall, the browser opens a short Google Forms feedback page. The extension does not submit anything automatically: the form is voluntary, its responses are processed by Google, and the author receives them. The form does not require sign-in and does not collect email addresses automatically.
 - Uninstalling the extension removes all stored settings.
 

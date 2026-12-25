@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ruobr Theme",
-  "version": "11.2",
+  "version": "11.3.6",
   "description": "Тёмная тема и фоновое фото для cabinet.ruobr.ru",
   "minimum_chrome_version": "116",
   "icons": {
@@ -24,7 +24,8 @@
         "https://*.ruobr.ru/*"
       ],
       "js": [
-        "content.js"
+        "content.js",
+        "forecast.js"
       ],
       "run_at": "document_start"
     }
