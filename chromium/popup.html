@@ -1,8 +1,36 @@
 <!doctype html>
-<meta charset="utf-8">
+<html lang="ru"><meta charset="utf-8"><title>Ruobr Theme</title>
 <style>
-  body{margin:0;padding:12px;width:220px;font:14px system-ui,sans-serif}
-  button{width:100%;padding:10px;font-size:14px;cursor:pointer}
+*{box-sizing:border-box}html,body{margin:0;width:324px;color-scheme:dark;background:#0e131c;color:#f0f5ff;font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+body{padding:16px}header,label,button,.size{display:flex;align-items:center;gap:11px}
+header{font-weight:650;font-size:17px;margin-bottom:16px}header img{border-radius:8px}small{margin-left:auto;font:12px system-ui;color:#aabbd2}
+section{background:#192230;border:1px solid #303c50;border-radius:14px;padding:0 13px}
+label,.size{height:48px;cursor:pointer}label+label,.size{border-top:1px solid #303c50}
+svg{width:18px;height:18px;fill:none;stroke:#9dbfff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+input{margin:0 0 0 auto;appearance:none;width:36px;height:21px;border-radius:20px;background:#48556b;padding:3px;cursor:pointer}
+input:before{content:'';display:block;background:white;width:15px;height:15px;border-radius:50%;transition:transform .15s}
+input:checked{background:#669fff}input:checked:before{transform:translateX(15px)}
+button{cursor:pointer;border:none;font:inherit;justify-content:center;color:inherit}
+.size{cursor:default;gap:7px}.size svg{margin-right:4px}.size button{background:#303e54;border-radius:7px;width:26px;height:26px;font-size:18px}.size button:first-of-type{margin-left:auto}
+output{min-width:42px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+#edit{background:#94bfff;color:#0b1c35;font-weight:600;border-radius:10px;width:100%;height:40px;margin-top:14px}#edit svg{stroke:currentColor}
+button:hover{filter:brightness(1.13)}button:disabled,input:disabled{opacity:.55}
+#status{color:#ffb6b8;font-size:12px}
+section{border:0;background:none;padding:0}
+header{margin-bottom:4px;padding-bottom:13px;border-bottom:1px solid #354053}
+label,.size{height:45px}
+label svg,.size svg{stroke:#b6c4d6}
+#edit{margin-top:5px;border-radius:0;border-top:1px solid #354053;background:none;color:#a6caff;justify-content:space-between;padding:12px 0 0;height:36px}
+#edit:hover{color:white}
+label:hover{color:#a6caff}
 </style>
-<button id="edit">Отредактировать дневник</button>
-<script src="popup.js"></script>
+<header><img width="30" height="30" src="icon-48.png" alt="">Ruobr Theme</header>
+<section>
+<label><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>Фоновое фото<input id="bg" type="checkbox" disabled></label>
+<label><svg viewBox="0 0 24 24"><path d="M4 20 12 4l8 16M7 14h10"/></svg>Мягкий шрифт<input id="font" type="checkbox" disabled></label>
+<label><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M10 9v12m3-6 2 2 3-4"/></svg>Изменения отметок<input id="rbForecastEnabled" type="checkbox" disabled></label>
+<div class="size"><svg viewBox="0 0 24 24"><path d="M3 6V4h13v2M9.5 4v16M6 20h7M20 9v11m-2-9 2-2 2 2m-4 7 2 2 2-2"/></svg>Размер текста<button id="down" aria-label="Уменьшить" disabled>−</button><output id="scale"></output><button id="up" aria-label="Увеличить" disabled>+</button></div>
+</section>
+<div role="status" id="status"></div>
+<button id="edit">Все настройки<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+<script src="popup.js"></script></html>

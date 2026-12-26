@@ -108,3 +108,22 @@ $('resetForecast').onclick=async()=>{
     $('resetStatus').textContent='Не удалось сбросить замены.';
   }
 };
+
+function readouts(){
+ for(const out of document.querySelectorAll('output')){
+   const input=$(out.htmlFor[0]);
+   const v=Number(input.value);
+   out.value=['scale','alpha','dim','val'].includes(input.id)?Math.round(v*100)+' %':input.id==='gray'?String(v):v+' px';
+ }
+}
+function preview(img){
+ $('photo').hidden=!img;
+ if(img)$('photo').src=img;
+ else $('photo').removeAttribute('src');
+}
+document.addEventListener('input',readouts);
+document.addEventListener('change',readouts);
+document.addEventListener('pointermove',ev=>{if(ev.buttons && ev.target===$('wheel'))readouts()});
+document.addEventListener('pointerdown',readouts);
+api.storage.local.get({img:''}).then(data=>{preview(data.img);readouts()});
+api.storage.onChanged.addListener((ch,area)=>{if(area==='local' && ch.img)preview(ch.img.newValue)});

@@ -60,7 +60,8 @@
       if (!Number.isFinite(size)) continue;
       const value = e.style.getPropertyValue(key);
       const priority = e.style.getPropertyPriority(key);
-      e.style.setProperty(key, size * f + 'px', 'important');
+      const scaledSize = size * f + 'px';
+      e.style.setProperty(key, e.tagName==='TD' ? 'var(--rb-j-hidden, '+scaledSize+')' : scaledSize, 'important');
       orig[key] = [value, priority, e.style.getPropertyValue(key)];
     }
     // The map survives attribute removal. The attribute survives cloneNode/innerHTML.

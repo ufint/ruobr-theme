@@ -33,3 +33,5 @@ This extension **does not collect, transmit, or sell** any data.
 - Uninstalling the extension removes all stored settings.
 
 Contact: [GitHub Issues](https://github.com/ufint/ruobr-theme/issues).
+
+Для локальных изменений дневника расширение также хранит в браузере день, предмет, номер или время урока и исходные и выбранные отметки. Эти данные не отправляются на сервер.
